@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ParadiseExchange Support</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #000000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 16px;
+    }
+    .wrap { width: 100%; max-width: 900px; }
+    .logo {
+      width: min(760px, 94vw);
+      margin: 0 auto 30px;
+      display: block;
+    }
+    .logo img {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 900;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+    .langs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .langs button {
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .langs button.active,
+    .langs button:hover {
+      background: #fff;
+      color: #000;
+    }
+    .card {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 22px 16px 0;
+    }
+    p { font-size: clamp(18px, 3vw, 22px); margin: 0 0 18px; line-height: 1.45; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: clamp(16px, 2.8vw, 19px);
+      box-shadow: 0 8px 24px rgba(37,211,102,.22);
+    }
+    .btn:hover { filter: brightness(.95); }
+    .number { margin-top: 14px; font-size: 16px; opacity: .85; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="logo"><img src="paradiseexchange-logo.png" alt="Paradise Exchange Logo"></div>
+
+    <h1 id="title">FOR MORE INFORMATION</h1>
+
+    <nav class="langs" aria-label="Languages">
+      <button type="button" data-lang="en" class="active">English</button>
+      <button type="button" data-lang="hi">हिन्दी</button>
+      <button type="button" data-lang="kn">ಕನ್ನಡ</button>
+      <button type="button" data-lang="ta">தமிழ்</button>
+      <button type="button" data-lang="te">తెలుగు</button>
+    </nav>
+
+    <section class="card">
+      <p id="message">Click below to message on WhatsApp</p>
+      <a id="whatsappBtn" class="btn" href="https://wa.me/917379940311">Message on WhatsApp</a>
+      <p class="number">+91 73799 40311</p>
+    </section>
+  </main>
+
+  <script>
+    const content = {
+      en: {
+        lang: 'en',
+        title: 'FOR MORE INFORMATION',
+        message: 'Click below to message on WhatsApp',
+        button: 'Message on WhatsApp'
+      },
+      hi: {
+        lang: 'hi',
+        title: 'अधिक जानकारी के लिए',
+        message: 'WhatsApp पर मैसेज करने के लिए नीचे क्लिक करें',
+        button: 'WhatsApp पर मैसेज करें'
+      },
+      kn: {
+        lang: 'kn',
+        title: 'ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ',
+        message: 'WhatsApp ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಲು ಕೆಳಗೆ ಕ್ಲಿಕ್ ಮಾಡಿ',
+        button: 'WhatsApp ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಿ'
+      },
+      ta: {
+        lang: 'ta',
+        title: 'மேலும் தகவலுக்கு',
+        message: 'WhatsApp-ல் மெசேஜ் செய்ய கீழே கிளிக் செய்யவும்',
+        button: 'WhatsApp-ல் மெசேஜ் செய்யவும்'
+      },
+      te: {
+        lang: 'te',
+        title: 'మరింత సమాచారం కోసం',
+        message: 'WhatsApp లో మెసేజ్ చేయడానికి క్రింద క్లిక్ చేయండి',
+        button: 'WhatsApp లో మెసేజ్ చేయండి'
+      }
+    };
+
+    const title = document.getElementById('title');
+    const message = document.getElementById('message');
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    const buttons = document.querySelectorAll('.langs button');
+
+    function setLanguage(lang) {
+      const item = content[lang] || content.en;
+      document.documentElement.lang = item.lang;
+      title.textContent = item.title;
+      message.textContent = item.message;
+      whatsappBtn.textContent = item.button;
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+  </script>
+</body>
+</html>
